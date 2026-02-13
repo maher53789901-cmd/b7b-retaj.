@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Surprise</title>
+<style>
+body{
+    background-color: #ff69b4; 
+    height: 100vh;          
+    margin: 0;              
+    display: flex;
+    flex-direction: column;
+    justify-content: center; 
+    align-items: center;     
+    color:white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+
+h1 {
+    font-size: 50px;
+    opacity: 0;
+    animation: fadeIn 1s forwards; /* ظهور العنوان */
+    animation-delay: 0.5s;
+}
+
+p {
+    font-size: 20px;
+    line-height: 1.6;
+    opacity: 0;
+    animation: fadeIn 1s forwards;
+}
+
+p:nth-of-type(1) { animation-delay: 1.5s; }
+p:nth-of-type(2) { animation-delay: 2.5s; }
+p:nth-of-type(3) { animation-delay: 3.5s; }
+
+/* حركة الزرار */
+button {
+    margin-top: 30px;
+    padding: 15px 30px;
+    font-size: 18px;
+    border: none;
+    border-radius: 10px;
+    background-color: white;
+    color: #ff69b4;
+    cursor: pointer;
+    opacity: 0;
+    animation: fadeIn 1s forwards;
+    animation-delay: 4.5s;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #ffc0cb;
+    color: white;
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+</style>
+</head>
+<body>
+
+<h1>كنت عاوز اقولك انك ❤️</h1>
+<p>احلي حاجه حصلتلي في حياتي وان انتي جيتي فعلا غيرتيها </p>
+<p>وفعلا انتي انسانه جميله جدا ونا عموما مبسوط وانتي معايا ديما </p>
+<p>وبس كدا مش عارف اقول ايه ب الظبط بس بحبك يعني يا احلي انسانه دخلت حياتي💗💗</p>
+
+<button onclick="location.href='page3.html'">روح للصفحة التالتة</button>
+
+</body>
+</html>

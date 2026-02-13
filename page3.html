@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>إليسا وأغنيتها</title>
+<style>
+body {
+    background-color: #ff69b4;
+    height: 100vh;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+
+h1 {
+    font-size: 40px;
+    margin-bottom: 20px;
+    opacity: 0;
+    animation: fadeIn 1s forwards;
+    animation-delay: 0.5s;
+}
+
+img.main {
+    width: 300px;
+    border-radius: 15px;
+    opacity: 0;
+    animation: fadeIn 1s forwards;
+    animation-delay: 1.5s;
+}
+
+.song-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 15px;
+    opacity: 0;
+    animation: fadeIn 1s forwards;
+    animation-delay: 2.5s;
+}
+
+.song-container img {
+    width: 150px;
+    border-radius: 10px;
+    margin-top: 10px;
+}
+
+.song-container p {
+    font-size: 20px;
+    margin: 0;
+}
+
+p.info {
+    font-size: 20px;
+    margin-top: 15px;
+    opacity: 0;
+    animation: fadeIn 1s forwards;
+}
+
+p.info:nth-of-type(1) { animation-delay: 3.5s; }
+p.info:nth-of-type(2) { animation-delay: 4.5s; }
+
+button {
+    margin-top: 20px;
+    padding: 15px 30px;
+    font-size: 18px;
+    border: none;
+    border-radius: 10px;
+    background-color: white;
+    color: #ff69b4;
+    cursor: pointer;
+    opacity: 0;
+    animation: fadeIn 1s forwards;
+    animation-delay: 5.5s;
+    transition: 0.3s;
+}
+
+button:hover { background-color: #ffc0cb; color: white; }
+
+@keyframes fadeIn { to { opacity: 1; } }
+</style>
+</head>
+<body>
+
+<h1>أفضل مغني عندك</h1>
+
+<img src="elissa.jpg" alt="إليسا" class="main">
+
+<!-- إضافة الأغنية -->
+<div class="song-container">
+    <p>أفضل أغنية عندك</p>
+    <img src="aghla_el_habayeb.jpg" alt="أغلى الحبايب">
+</div>
+
+<p class="info">أول يوم عرفتك فيه 15\9\2025</p>
+<p class="info">أكثر حاجة بتحبي تعمليها النوم</p>
+
+<button onclick="location.href='messages.html'">شوف رسائلي ليكي 💖</button>
+
+<!-- تشغيل الموسيقى في الخلفية -->
+<audio src="aghla_el_habayeb.mp3" autoplay loop hidden></audio>
+
+</body>
+</html>

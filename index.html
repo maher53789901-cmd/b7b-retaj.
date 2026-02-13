@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Happy Valentine</title>
+
+<style>
+body{
+    margin:0;
+    overflow:hidden;
+    font-family:Arial;
+    background:linear-gradient(to top,#ff9a9e,#fad0c4);
+    text-align:center;
+    color:white;
+}
+
+.container{
+    position:relative;
+    top:150px;
+    z-index:2;
+}
+
+h1{
+    font-size:40px;
+}
+
+#counter{
+    font-size:25px;
+    margin:20px 0;
+}
+
+button{
+    padding:12px 25px;
+    font-size:18px;
+    background:red;
+    color:white;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+.heart{
+    position:absolute;
+    color:red;
+    animation: float 6s linear infinite;
+    font-size:20px;
+}
+
+@keyframes float{
+    0%{ transform:translateY(100vh); opacity:1;}
+    100%{ transform:translateY(-10vh); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Happy Valentine</h1>
+    <div id="counter"></div>
+    <button onclick="showMessage()">اضغط هنا</button>
+</div>
+
+<audio autoplay loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+// غير التاريخ هنا
+let startDate = new Date("2025-09-15");
+
+function updateCounter(){
+    let now = new Date();
+    let diff = now - startDate;
+
+    let days = Math.floor(diff / (1000*60*60*24));
+    let hours = Math.floor((diff / (1000*60*60)) % 24);
+    let minutes = Math.floor((diff / (1000*60)) % 60);
+
+    document.getElementById("counter").innerHTML =
+        days + " يوم " + hours + " ساعة " + minutes + " دقيقة";
+}
+
+setInterval(updateCounter,1000);
+updateCounter();
+
+function showMessage(){
+    let password = prompt("اكتب الباسورد");
+
+    if(password === "2615"){
+        window.location.href = "page2.html";
+    } else {
+        alert("الباسورد غلط");
+    }
+}
+
+// قلوب في الخلفية
+function createHeart(){
+    let heart = document.createElement("div");
+    heart.className="heart";
+    heart.innerHTML="❤";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(Math.random()*20+10)+"px";
+    heart.style.animationDuration=(Math.random()*3+3)+"s";
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{heart.remove();},6000);
+}
+
+setInterval(createHeart,300);
+
+</script>
+
+</body>
+</html>
